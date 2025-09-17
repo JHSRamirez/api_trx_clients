@@ -1,0 +1,10 @@
+{
+    "trx_clientes_table" : "prueba_api_productizar" ,
+
+    "region" : "us-east-1",
+    "write_capacity_units" : 5,
+    "read_capacity_units" : 5,
+    "tracklogs": false,
+    "rutaLog": "logs/",
+    "logName": "PruebaApiProductizar.log"
+}

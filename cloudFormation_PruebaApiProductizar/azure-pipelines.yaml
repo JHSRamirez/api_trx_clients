@@ -1,0 +1,84 @@
+resources:
+  repositories:
+  - repository: Cloud_AWS_Templates
+    type: git
+    ref: refs/heads/trunk
+    name: Cloud_AWS_Templates
+
+trigger:
+  branches:
+    include:
+      - trunk
+  paths:
+    include:
+      - cloudFormation_PruebaApiProductizar/*
+
+variables:
+  business-service: 'informacion'
+  carpeta-proyecto: 'cloudFormation_PruebaApiProductizar'
+  application-code: 'aw1003001' 
+  project-name: 'productizar'
+  secondary-project-name: 'cloudFormation-PruebaApiProductizar'
+  pmo: 'pmo27641'
+  cost-center: 'pmo27641'
+  root-directory: '$(System.DefaultWorkingDirectory)'
+  cloudformation-template: '$(root-directory)/$(carpeta-proyecto)/template.yaml' 
+  cloudformation-params: '$(root-directory)/$(carpeta-proyecto)/params.json' 
+  cloudformation-stack-name: '$(application-code)-$(project-name)-$(secondary-project-name)'
+  target-file: '$(carpeta-proyecto)/params.json'
+  aws.rolecredential.maxduration: 3600
+  namespace: 'productizar-cloudFormation-PruebaApiProductizar'
+  ruta: 'productizar'
+  istio-namespace-label-key: 'istio'
+  istio-namespace-label-value: 'bancolombia-istio'
+  component: 'informacion'
+
+  netpol-project1: circular026
+
+stages:
+
+ - stage: linterns 
+   displayName: Validations
+   jobs:
+    - template: /aw0000_cloud/templates/job-templates/validations.yaml@Cloud_AWS_Templates
+
+ - stage: deploy_dev
+   displayName: Deploy dev 
+   condition: True
+   variables: 
+   - group: productizar-variables-dev-aws
+
+   jobs:  
+   - template: /aw0000_cloud/templates/job-templates/deployment.yaml@Cloud_AWS_Templates
+     parameters:
+       account: bancolombia-dev-aws
+       env: dev
+       eks: True
+
+
+ - stage: deploy_qa
+   displayName: Deploy qa 
+   condition: True
+   variables: 
+   - group: productizar-variables-qa-aws
+
+   jobs:  
+   - template: /aw0000_cloud/templates/job-templates/deployment.yaml@Cloud_AWS_Templates
+     parameters:
+       account: bancolombia-qa-aws
+       env: qa
+       eks: True
+
+ - stage: deploy_pdn
+   displayName: Deploy pdn
+   condition: True
+   variables: 
+   - group: productizar-variables-pdn-aws
+
+   jobs:  
+   - template: /aw0000_cloud/templates/job-templates/deployment.yaml@Cloud_AWS_Templates
+     parameters:
+       account: bancolombia-pdn-aws
+       env: pdn
+       eks: True
+

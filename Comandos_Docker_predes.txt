@@ -1,0 +1,11 @@
+****** DOCKER **********************************
+
+docker ps :  mirar los procesos corriendo
+docker build -t prueba_api_productizar apis-productizar/PruebaApiProductizar/.   : recordar cambiar el dockerfileP
+docker images : para ver la librería de imagenes construidas
+docker stop prueba_api_productizar
+docker rm prueba_api_productizar
+docker run -d -p 8012:8000 --name prueba_api_productizar prueba_api_productizar
+docker logs prueba_api_productizar : ver lo último
+
+************************************************

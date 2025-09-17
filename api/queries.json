@@ -1,0 +1,105 @@
+
+//TrxClientes
+//GRAPHQL
+query ConsultarTrxClientesAll($clave:String, $claveOrdenamiento:String, $limit:Int , $ascendente:Boolean , $lastEvaluatedKey:LastEvaluatedKeyTrxClientes) {
+    trxClientesAll(clave:$clave, claveOrdenamiento:$claveOrdenamiento, limit:$limit , ascendente:$ascendente , lastEvaluatedKey:$lastEvaluatedKey){
+    totalCount,
+    trxclientes{
+        clave , claveOrdenamiento , documento , tipoDoc , categoria , mntTrxMm , numTrx , pctMntTot , pctNumTrxTot , activo
+        }
+    }
+}
+
+//Variables
+{"clave": "9222147298886477023", "claveOrdenamiento": "9222147298886477023#1COMIDA"}
+
+//Json
+{
+    "query": "query ConsultarTrxClientesAll($clave:String, $claveOrdenamiento:String, $limit:Int , $ascendente:Boolean , $lastEvaluatedKey:LastEvaluatedKeyTrxClientes) {trxClientesAll(clave:$clave, claveOrdenamiento:$claveOrdenamiento, limit:$limit , ascendente:$ascendente , lastEvaluatedKey:$lastEvaluatedKey){totalCount,trxclientes{clave , claveOrdenamiento , documento , tipoDoc , categoria , mntTrxMm , numTrx , pctMntTot , pctNumTrxTot , activo}}}",
+    "variables": {
+        "clave": "9222147298886477023",
+        "claveOrdenamiento": "9222147298886477023#1COMIDA"
+    }
+}
+
+//GRAPHQL
+query ConsultarTrxClientes($clave:String, $claveOrdenamiento:String, $limit:Int , $ascendente:Boolean , $lastEvaluatedKey:LastEvaluatedKeyTrxClientes) {
+    trxClientes(clave:$clave, claveOrdenamiento:$claveOrdenamiento, limit:$limit , ascendente:$ascendente , lastEvaluatedKey:$lastEvaluatedKey){clave , claveOrdenamiento , documento , tipoDoc , categoria , mntTrxMm , numTrx , pctMntTot , pctNumTrxTot , activo}
+}
+
+//Variables
+{"clave": "9222147298886477023", "claveOrdenamiento": "9222147298886477023#1COMIDA"}
+
+//Json
+{
+    "query": "query ConsultarTrxClientes($clave:String, $claveOrdenamiento:String, $limit:Int , $ascendente:Boolean , $lastEvaluatedKey:LastEvaluatedKeyTrxClientes) {trxClientes(clave:$clave, claveOrdenamiento:$claveOrdenamiento, limit:$limit , ascendente:$ascendente , lastEvaluatedKey:$lastEvaluatedKey){clave , claveOrdenamiento , documento , tipoDoc , categoria , mntTrxMm , numTrx , pctMntTot , pctNumTrxTot , activo}}",
+    "variables": {
+        "clave": "9222147298886477023",
+        "claveOrdenamiento": "9222147298886477023#1COMIDA"
+    }
+}
+
+//GRAPHQL
+mutation CrearTrxClientes($trxClientesData:TrxClientesDataInput) {
+    createTrxClientes(trxClientesData:$trxClientesData){
+        trxClientes{
+            clave , claveOrdenamiento , documento , tipoDoc , categoria , mntTrxMm , numTrx , pctMntTot , pctNumTrxTot , activo
+        }
+    }
+}
+
+//Variables
+{
+    "trxClientesData": {
+        "clave" : "9222147298886477023",
+        "claveOrdenamiento" : "9222147298886477023#1COMIDA",
+        "documento" : "9222147298886477023",
+        "tipoDoc" : 1,
+        "categoria" : "COMIDA",
+        "mntTrxMm" : 0.05,
+        "numTrx" : 7,
+        "pctMntTot" : 1.0,
+        "pctNumTrxTot" : 1.0,
+        "activo" : 1
+    }
+}
+
+//Json
+{
+    "query": "mutation CrearTrxClientes($trxClientesData:TrxClientesDataInput) {createTrxClientes(trxClientesData:$trxClientesData){trxClientes{clave , claveOrdenamiento , documento , tipoDoc , categoria , mntTrxMm , numTrx , pctMntTot , pctNumTrxTot , activo}}}",
+    "variables": {
+        "trxClientesData": {
+            "clave": "9222147298886477023",
+            "claveOrdenamiento": "9222147298886477023#1COMIDA",
+            "documento": 9222147298886477023,
+            "tipoDoc": 1,
+            "categoria": "COMIDA",
+            "mntTrxMm": 0.05,
+            "numTrx": 7,
+            "pctMntTot": 1.0,
+            "pctNumTrxTot": 1.0,
+            "activo": 1
+        }
+    }
+}
+
+//GRAPHQL
+mutation BorrarTrxClientes($trxClientesData:TrxClientesDataInput) {
+    deleteTrxClientes(trxClientesData:$trxClientesData){status}
+}
+
+//Variables
+{"trxClientesData": {"clave": "9222147298886477023", "claveOrdenamiento": "9222147298886477023#1COMIDA"}}
+
+//Json
+{
+    "query": "mutation BorrarTrxClientes($trxClientesData:TrxClientesDataInput) {deleteTrxClientes(trxClientesData:$trxClientesData){status}}",
+    "variables": {
+        "trxClientesData": {
+            "clave": "9222147298886477023",
+            "claveOrdenamiento": "9222147298886477023#1COMIDA"
+        }
+    }
+}
+
+

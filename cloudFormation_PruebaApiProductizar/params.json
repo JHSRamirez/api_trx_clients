@@ -1,0 +1,29 @@
+[
+    {
+        "ParameterKey": "buckets3",
+        "ParameterValue": "#{buckets3}#"
+    },
+    {
+        "ParameterKey": "ecr",
+        "ParameterValue": "#{ecr}#"
+    },
+    {
+        "ParameterKey": "environment",
+        "ParameterValue": "#{env}#"
+    },
+    
+        { "ParameterKey": "dynamotableprueba_api_productizar", "ParameterValue": "#{project-name}#-#{env}#-dynamo-prueba_api_productizar" },   
+    
+    {
+        "ParameterKey": "projectname",
+        "ParameterValue": "#{project-name}#"
+    },
+    {
+        "ParameterKey": "ProviderArn",
+        "ParameterValue": "#{ProviderArn}#"
+    },
+    {
+        "ParameterKey": "secondaryprojectname",
+        "ParameterValue": "#{secondary-project-name}#"
+    }
+]

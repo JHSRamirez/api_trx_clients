@@ -1,0 +1,32 @@
+
+//TrxClientes: /trx/get_trx_clientes
+{"data":[
+   {
+	"clave":"9222147298886477023" , 
+	"clave_ordenamiento":"9222147298886477023#1COMIDA"
+   }
+]}
+
+//TrxClientes: /trx/set_data_enginer_test_dynamo
+{"data":[   {
+	"clave" : "9222147298886477023"  , 
+	"clave_ordenamiento" : "9222147298886477023#1COMIDA"  , 
+	"documento" : "9222147298886477023"  , 
+	"tipo_doc" : 1  , 
+	"categoria" : "COMIDA"  , 
+	"mnt_trx_mm" : 0.05  , 
+	"num_trx" : 7  , 
+	"pct_mnt_tot" : 1.0  , 
+	"pct_num_trx_tot" : 1.0  , 
+	"activo" : 1 
+   }
+]}
+
+//TrxClientes: /trx/del_data_enginer_test_dynamo
+{"data":[
+   {
+	"clave":"9222147298886477023" , 
+	"clave_ordenamiento":"9222147298886477023#1COMIDA"
+   }
+]}
+

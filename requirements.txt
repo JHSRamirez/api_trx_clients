@@ -1,0 +1,11 @@
+pydantic==1.10.21
+fastapi==0.115.12
+uvicorn==0.34.2
+pynamodb==6.0.2
+starlette-graphene3==0.6.0
+moto==4.2.14
+pytest==8.3.5
+singledispatch==4.1.1
+wrapt==1.17.2
+httpx==0.28.1
+pytz==2025.2

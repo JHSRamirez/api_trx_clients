@@ -1,0 +1,123 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Creates a private S3 bucket
+
+Parameters:
+  ProviderArn:
+    Type: String
+    Description: Arn of the Azure AD SAML identity provider
+    
+  projectname:
+    Description: nombre del proyecto
+    Type: String
+
+  secondaryprojectname:
+    Description: nombre del subproyecto
+    Type: String
+    
+  environment:
+    Description: Ambiente donde se despliega
+    Type: String
+################## Nombre del bucket ##############################################
+
+  buckets3:
+    Description: Nombre del Bucket, no debe contener mayusculas
+    Type: String
+
+  ecr:
+    Description: Nombre del repositorio de ECR
+    Type: String
+
+  # {tableDescription}
+
+#################### DEFINICION DE LOS RECURSOS ############################################
+
+
+Conditions:
+  envPdn: 
+    Fn::Equals: [Ref: environment, "pdn"]
+    
+Resources:
+  EKSRole:
+    Type: 'AWS::IAM::Role'
+    Properties:
+      RoleName: !Join [ "-", [ eksrole, !Ref projectname, !Ref secondaryprojectname]]
+      AssumeRolePolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated:
+                - !Ref ProviderArn
+            Action:
+              - sts:AssumeRoleWithSAML
+            Condition:
+              StringEquals:
+                'SAML:aud':
+                  'https://signin.aws.amazon.com/saml'
+      Path: /
+      MaxSessionDuration: 3600
+
+      Policies:
+        - PolicyName: !Join [ "", [ ekspolicy, !Ref projectname, !Ref secondaryprojectname]]
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+            - Effect: Allow
+              Action:
+              - eks:UpdateClusterConfig
+              - eks:DescribeCluster
+              - eks:ListClusters
+              Resource: "*"
+
+  S3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+        BucketName: !Ref 'buckets3'
+        BucketEncryption:
+          ServerSideEncryptionConfiguration:
+            - ServerSideEncryptionByDefault:
+                SSEAlgorithm: AES256
+
+  ECRRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: !Ref 'ecr'
+
+    DynamoDataEnginerTestDynamo:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Ref dynamotabledataenginertestdynamo
+      BillingMode: !If [envPdn, PROVISIONED, PAY_PER_REQUEST]
+      AttributeDefinitions:
+      - AttributeName: "clave"
+        AttributeType: "S"
+      - AttributeName: "clave_ordenamiento"
+        AttributeType: "S"
+      KeySchema:
+      - AttributeName: "clave"
+        KeyType: HASH
+      - AttributeName: "clave_ordenamiento"
+        KeyType: RANGE
+      ProvisionedThroughput:
+        ReadCapacityUnits: !If [envPdn, 1, 0]
+        WriteCapacityUnits: !If [envPdn, 1, 0]
+
+
+
+
+Outputs:
+  ECRRepositoryARN:
+    Value: !GetAtt ECRRepository.Arn 
+  
+  ECRRepositoryName:
+    Value: !Ref ECRRepository
+  
+  rolearn:
+    Value: !GetAtt EKSRole.Arn
+  
+  MasterEKSRole:
+    Value: !GetAtt EKSRole.Arn
+
+  ArnEKSRole:
+    Description: Arn del role de EKS
+    Value: !GetAtt EKSRole.Arn
